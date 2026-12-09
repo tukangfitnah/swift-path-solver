@@ -85,6 +85,9 @@ def solve(in_path, out_path):
         pop = heappop
         while heap:
             d, u = pop(heap)
+            # A node can sit in the heap several times; an entry whose
+            # distance no longer matches dist[u] was superseded by a
+            # shorter one, so it is stale and skipped, never relaxed.
             if dist[u] != d:
                 continue
             slots = targets.get(u)
